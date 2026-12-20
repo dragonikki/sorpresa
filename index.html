@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Margarita Nicol Salgado Tapia ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #08080c;
+      --card: rgba(18, 18, 24, 0.92);
+      --gold: #d4af37;
+      --gold-soft: #f3dc8c;
+      --rose: #e11d48;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1b1118 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 90px;
+      overflow-x: hidden;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(212, 175, 55, 0.25);
+      font-size: 16px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-soft);
+      line-height: 1.25;
+    }
+
+    h1 { font-size: 1.85rem; margin-bottom: 10px; }
+    h2 { font-size: 1.45rem; margin-bottom: 12px; }
+
+    p {
+      color: #e4e4e7;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1 / 1.15;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+
+    .single-photo {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      margin: 6px auto 16px;
+      display: block;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #0d0d13;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #b89122, #f3dc8c, #c59b27);
+      color: #111;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #d4d4d8;
+      margin-top: 10px;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 28px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.14);
+      transition: background 0.3s;
+    }
+
+    .dot.active { background: var(--gold); }
+
+    .error-msg {
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(225, 29, 72, 0.5);
+      color: #fecdd3;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .voucher {
+      background: linear-gradient(145deg, #141418, #050507);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin: 16px 0 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.12);
+    }
+
+    .voucher-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--gold-soft);
+      margin: 8px 0;
+    }
+
+    .proposal-box {
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      padding-top: 20px;
+      margin-top: 14px;
+    }
+
+    .proposal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Reproductor inferior */
+    .music-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: rgba(12, 12, 16, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .music-info {
+      text-align: left;
+      font-size: 0.78rem;
+      overflow: hidden;
+    }
+
+    .music-info strong {
+      display: block;
+      color: var(--gold-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-info span { color: var(--muted); }
+
+    .music-btn {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .yt-wrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Pantalla de Bienvenida -->
+  <main class="container" id="screen-welcome">
+    <div class="badge">Un regalo hecho con código y amor</div>
+    <h1>Para Margarita Nicol Salgado Tapia</h1>
+    <p class="subtitle">De Jesús Ignacio Pereira Casanova</p>
+
+    <div class="gallery">
+      <img src="imagen.jpg" alt="María Carolina" onerror="this.style.display='none'">
+      <img src="imagen (1).jpg" alt="María Carolina en la playa" onerror="this.style.display='none'">
+      <img src="imagen (2).jpg" alt="María Carolina" onerror="this.style.display='none'">
+    </div>
+
+    <p>
+      Esta Navidad me tocó usar mi ingenio para darte un detalle muy especial.
+      Antes de descubrir tu regalo de fines de diciembre, responde 5 preguntas
+      que solo nosotros sabemos. <strong>Ojo: si fallas una, volvemos a empezar desde la 1.</strong>
+    </p>
+
+    <button class="btn btn-gold" onclick="startQuiz()">Comenzar y activar música</button>
+  </main>
+
+  <!-- Pantalla del Quiz -->
+  <main class="container hidden" id="screen-quiz">
+    <div class="progress" id="progressBar"></div>
+    <div class="badge" id="qCounter">Pregunta 1 de 5</div>
+    <h2 id="qTitle"></h2>
+    <p class="subtitle" id="qHint"></p>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <form id="quizForm" onsubmit="handleAnswer(event)">
+      <div class="field" id="fieldSingle">
+        <label for="answerInput" id="answerLabel">Tu respuesta</label>
+        <input type="text" id="answerInput" autocomplete="off" placeholder="Escribe aquí..." />
+      </div>
+
+      <div id="fieldBirth" class="hidden">
+        <div class="field">
+          <label for="birthDate">Fecha de nacimiento (ej: 1/12/2019)</label>
+          <input type="text" id="birthDate" autocomplete="off" placeholder="1/12/2019" />
+        </div>
+        <div class="field">
+          <label for="birthTime">Hora aproximada (ej: 19:00)</label>
+          <input type="text" id="birthTime" autocomplete="off" placeholder="19:00" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-gold">Responder</button>
+    </form>
+  </main>
+
+  <!-- Pantalla Final -->
+  <main class="container hidden" id="screen-final">
+    <div class="badge">¡Lo lograste, amor!</div>
+    <h1>¡Todas tus respuestas son correctas!</h1>
+
+    <div class="gallery">
+      <img src="imagen.jpg" alt="María Carolina" onerror="this.style.display='none'">
+      <img src="imagen (1).jpg" alt="María Carolina en la playa" onerror="this.style.display='none'">
+      <img src="imagen (2).jpg" alt="María Carolina" onerror="this.style.display='none'">
+    </div>
+
+    <div class="voucher">
+      <div class="subtitle" style="margin-bottom:4px; text-transform:uppercase; letter-spacing:0.12em;">Vale Oficial de Regalo</div>
+      <div class="voucher-amount">$30.000 CLP</div>
+      <p style="font-size:0.86rem; margin-bottom:0; color:#f3dc8c;">
+        Transferencia programada para fines de diciembre.<br>
+        ¡Porque te mereces todo y mucho más!
+      </p>
+    </div>
+
+    <div class="proposal-box" id="proposalBox">
+      <p style="margin-bottom:6px; color:#f3dc8c;">Pero antes de cerrar esta página, tengo una pregunta mucho más importante...</p>
+      <div class="proposal-title">Margarita Nicol Salgado Tapia...<br>¿Quieres casarte conmigo?</div>
+      <button class="btn btn-rose" onclick="acceptProposal()">¡Sí, acepto!</button>
+      <button class="btn btn-outline" id="thinkBtn" onclick="playfulThink()">Déjame pensarlo</button>
+    </div>
+
+    <div id="celebrationBox" class="hidden" style="margin-top:18px;">
+      <h2 style="color:#fff;">¡Dijiste que SÍ!</h2>
+      <p style="color:#f3dc8c; margin-bottom:0;">
+        Gracias por hacerme el hombre más feliz del mundo.
+        Ya te envié un correo de confirmación para que este momento quede guardado para siempre. ❤️
+      </p>
+    </div>
+  </main>
+
+  <!-- Reproductor de Don Omar -->
+  <div class="music-bar">
+    <div class="music-info">
+      <strong>Don Omar — Taboo</strong>
+      <span id="musicStatus">Toca para reproducir</span>
+    </div>
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">Reproducir</button>
+  </div>
+
+  <!-- Iframe de YouTube (Don Omar - Taboo) -->
+  <div class="yt-wrap" id="ytWrap">
+    <iframe
+      id="ytPlayer"
+      width="200"
+      height="200"
+      src="https://www.youtube.com/embed/lRWqYR3e7xE?enablejsapi=1&loop=1&playlist=lRWqYR3e7xE"
+      title="Don Omar - Taboo"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+    ></iframe>
+  </div>
+
+  <script>
+    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/jesus.pereira.c19@gmail.com';
+    let currentStep = 0;
+    let musicPlaying = false;
+    let thinkClicks = 0;
+
+    // Fondo de corazones sutiles
+    const heartsBg = document.getElementById('heartsBg');
+    for (let i = 0; i < 16; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart-particle';
+      h.textContent = i % 2 === 0 ? '❤' : '✦';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (8 + Math.random() * 8) + 's';
+      h.style.animationDelay = Math.random() * 8 + 's';
+      heartsBg.appendChild(h);
+    }
+
+    const questions = [
+      {
+        title: '¿Dónde nos conocimos?',
+        hint: 'Un lugar que cambió nuestras vidas.',
+        type: 'text',
+        validate: (val) => normalize(val) === 'medcell'
+      },
+      {
+        title: '¿Cómo se llama nuestra hija?',
+        hint: 'Su nombre completo.',
+        type: 'text',
+        validate: (val) => normalize(val) === 'maria carolina pereira salgado'
+      },
+      {
+        title: '¿Cuándo nació nuestra hija y a qué hora?',
+        hint: 'La hora acepta un pequeño margen por si no recuerdas el minuto exacto.',
+        type: 'birth',
+        validate: (dateVal, timeVal) => isValidBirthDate(dateVal) && isValidBirthTime(timeVal)
+      },
+      {
+        title: '¿Cómo me llamo?',
+        hint: 'Mi nombre completo.',
+        type: 'text',
+        validate: (val) => normalize(val) === 'jesus ignacio pereira casanova'
+      },
+      {
+        title: '¿Cuál es tu color favorito?',
+        hint: 'El mismo color que inspira esta página.',
+        type: 'text',
+        validate: (val) => normalize(val) === 'negro'
+      }
+    ];
+
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isValidBirthDate(val) {
+      const clean = normalize(val).replace(/\s*\/\s*/g, '/').replace(/\s*-\s*/g, '-');
+      const accepted = [
+        '1/12/2019', '01/12/2019',
+        '1-12-2019', '01-12-2019',
+        '2019-12-01', '2019/12/01',
+        '1 de diciembre de 2019', '01 de diciembre de 2019',
+        '1 diciembre 2019', '01 diciembre 2019'
+      ];
+      return accepted.includes(clean);
+    }
+
+    function isValidBirthTime(val) {
+      const s = normalize(val).replace(/\s+/g, '');
+      if (!s) return false;
+      // Formatos tipo "7pm", "7:00pm", "19hrs", "19:00hrs"
+      if (s === '7pm' || s === '7:00pm' || s === '19' || s === '19hrs' || s === '19:00hrs') return true;
+      const match = s.match(/^(\d{1,2})(?::(\d{2}))?(?:hrs|h|pm)?$/);
+      if (!match) return false;
+      let hour = parseInt(match[1], 10);
+      const min = match[2] ? parseInt(match[2], 10) : 0;
+      if (s.includes('pm') && hour < 12) hour += 12;
+      const totalMinutes = hour * 60 + min;
+      // Margen aceptado: desde 18:00 (1080) hasta 20:00 (1200)
+      return totalMinutes >= 1080 && totalMinutes <= 1200;
+    }
+
+    function sendEmail(subject, message) {
+      fetch(EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: subject,
+          nombre: 'Margarita Nicol Salgado Tapia',
+          mensaje: message,
+          fecha: new Date().toLocaleString('es-CL')
+        })
+      }).catch(() => {
+        // Si no hay conexión o bloquea CORS, la experiencia continúa sin trabarse
+      });
+    }
+
+    function toggleMusic(forcePlay = false) {
+      const iframe = document.getElementById('ytPlayer');
+      const btn = document.getElementById('musicToggle');
+      const status = document.getElementById('musicStatus');
+
+      if (forcePlay || !musicPlaying) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+        musicPlaying = true;
+        btn.textContent = 'Pausar';
+        status.textContent = 'Reproduciendo...';
+      } else {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        musicPlaying = false;
+        btn.textContent = 'Reproducir';
+        status.textContent = 'En pausa';
+      }
+    }
+
+    function startQuiz() {
+      toggleMusic(true);
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.remove('hidden');
+      currentStep = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentStep];
+      document.getElementById('qCounter').textContent = `Pregunta ${currentStep + 1} de ${questions.length}`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qHint').textContent = q.hint;
+
+      const bar = document.getElementById('progressBar');
+      bar.innerHTML = '';
+      for (let i = 0; i < questions.length; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i <= currentStep ? ' active' : '');
+        bar.appendChild(dot);
+      }
+
+      const fieldSingle = document.getElementById('fieldSingle');
+      const fieldBirth = document.getElementById('fieldBirth');
+      if (q.type === 'birth') {
+        fieldSingle.classList.add('hidden');
+        fieldBirth.classList.remove('hidden');
+        document.getElementById('birthDate').value = '';
+        document.getElementById('birthTime').value = '';
+      } else {
+        fieldSingle.classList.remove('hidden');
+        fieldBirth.classList.add('hidden');
+        document.getElementById('answerInput').value = '';
+        document.getElementById('answerInput').focus();
+      }
+    }
+
+    function showError(text) {
+      const el = document.getElementById('errorMsg');
+      el.textContent = text;
+      el.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('errorMsg').style.display = 'none';
+    }
+
+    function handleAnswer(e) {
+      e.preventDefault();
+      hideError();
+      const q = questions[currentStep];
+      let ok = false;
+
+      if (q.type === 'birth') {
+        ok = q.validate(
+          document.getElementById('birthDate').value,
+          document.getElementById('birthTime').value
+        );
+      } else {
+        ok = q.validate(document.getElementById('answerInput').value);
+      }
+
+      if (!ok) {
+        currentStep = 0;
+        renderQuestion();
+        showError('¡Ups, amor! Esa no era... Tendrás que volver a empezar desde la pregunta 1.');
+        return;
+      }
+
+      currentStep++;
+      if (currentStep < questions.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function launchConfetti() {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#d4af37', '#f3dc8c', '#e11d48', '#ffffff']
+      });
+    }
+
+    function finishQuiz() {
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-final').classList.remove('hidden');
+      launchConfetti();
+      sendEmail(
+        'Margarita completó tu regalo y quiz',
+        '¡Margarita respondió correctamente las 5 preguntas y acaba de ver su vale de $30.000 y la propuesta de matrimonio!'
+      );
+    }
+
+    function acceptProposal() {
+      document.getElementById('proposalBox').classList.add('hidden');
+      document.getElementById('celebrationBox').classList.remove('hidden');
+      launchConfetti();
+      setTimeout(launchConfetti, 500);
+      sendEmail(
+        '¡Margarita DIJO QUE SÍ! 💍',
+        'Margarita Nicol Salgado Tapia presionó "¡Sí, acepto!" en la propuesta de matrimonio.'
+      );
+    }
+
+    function playfulThink() {
+      thinkClicks++;
+      const btn = document.getElementById('thinkBtn');
+      const messages = [
+        '¿Segura? Piénsalo con una sonrisa',
+        'Mira a nuestra hija y dime que no',
+        'Mejor aprieta el botón rojo'
+      ];
+      btn.textContent = messages[(thinkClicks - 1) % messages.length];
+    }
+  </script>
+</body>
+</html>
