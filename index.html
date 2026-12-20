@@ -120,17 +120,6 @@
       box-shadow: 0 6px 16px rgba(0,0,0,0.45);
     }
 
-    .single-photo {
-      width: 160px;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      margin: 6px auto 16px;
-      display: block;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
-    }
-
     .field {
       text-align: left;
       margin-bottom: 14px;
@@ -154,11 +143,18 @@
       font-size: 0.95rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
+      color-scheme: dark;
     }
 
     input:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
     }
 
     .btn {
@@ -355,12 +351,12 @@
 
       <div id="fieldBirth" class="hidden">
         <div class="field">
-          <label for="birthDate">Fecha de nacimiento (ej: 1/12/2019)</label>
-          <input type="text" id="birthDate" autocomplete="off" placeholder="1/12/2019" />
+          <label for="birthDate">Fecha de nacimiento</label>
+          <input type="date" id="birthDate" />
         </div>
         <div class="field">
-          <label for="birthTime">Hora aproximada (ej: 19:00)</label>
-          <input type="text" id="birthTime" autocomplete="off" placeholder="19:00" />
+          <label for="birthTime">Hora aproximada</label>
+          <input type="time" id="birthTime" />
         </div>
       </div>
 
@@ -501,7 +497,6 @@
     function isValidBirthTime(val) {
       const s = normalize(val).replace(/\s+/g, '');
       if (!s) return false;
-      // Formatos tipo "7pm", "7:00pm", "19hrs", "19:00hrs"
       if (s === '7pm' || s === '7:00pm' || s === '19' || s === '19hrs' || s === '19:00hrs') return true;
       const match = s.match(/^(\d{1,2})(?::(\d{2}))?(?:hrs|h|pm)?$/);
       if (!match) return false;
@@ -523,9 +518,7 @@
           mensaje: message,
           fecha: new Date().toLocaleString('es-CL')
         })
-      }).catch(() => {
-        // Si no hay conexión o bloquea CORS, la experiencia continúa sin trabarse
-      });
+      }).catch(() => {});
     }
 
     function toggleMusic(forcePlay = false) {
