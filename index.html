@@ -313,8 +313,25 @@
 <body>
   <div class="hearts-bg" id="heartsBg"></div>
 
+  <!-- Pantalla de Contraseña -->
+  <main class="container" id="screen-lock">
+    <div class="badge">Acceso privado</div>
+    <h1>Solo para nosotros</h1>
+    <p class="subtitle">Ingresa la clave de la tarjeta para abrir tu sorpresa.</p>
+
+    <div class="error-msg" id="lockError"></div>
+
+    <form onsubmit="checkPassword(event)">
+      <div class="field">
+        <label for="accessPass">Contraseña</label>
+        <input type="password" id="accessPass" inputmode="numeric" placeholder="Escribe la clave..." autocomplete="off" />
+      </div>
+      <button type="submit" class="btn btn-gold">Desbloquear</button>
+    </form>
+  </main>
+
   <!-- Pantalla de Bienvenida -->
-  <main class="container" id="screen-welcome">
+  <main class="container hidden" id="screen-welcome">
     <div class="badge">Un regalo hecho con código y amor</div>
     <h1>Para Margarita Nicol Salgado Tapia</h1>
     <p class="subtitle">De Jesús Ignacio Pereira Casanova</p>
@@ -425,6 +442,7 @@
   <script>
     const EMAIL_ENDPOINT = 'https://api.web3forms.com/submit';
     const WEB3FORMS_KEY = '853400b4-922b-4e21-9a36-c3fb897f18a4';
+    const ACCESS_PASSWORD = '191801';
     let currentStep = 0;
     let musicPlaying = false;
     let thinkClicks = 0;
@@ -439,6 +457,22 @@
       h.style.animationDuration = (8 + Math.random() * 8) + 's';
       h.style.animationDelay = Math.random() * 8 + 's';
       heartsBg.appendChild(h);
+    }
+
+    function checkPassword(e) {
+      e.preventDefault();
+      const input = document.getElementById('accessPass').value.trim();
+      const err = document.getElementById('lockError');
+
+      if (input !== ACCESS_PASSWORD) {
+        err.textContent = 'Clave incorrecta. Revisa la tarjeta e inténtalo de nuevo.';
+        err.style.display = 'block';
+        return;
+      }
+
+      err.style.display = 'none';
+      document.getElementById('screen-lock').classList.add('hidden');
+      document.getElementById('screen-welcome').classList.remove('hidden');
     }
 
     const questions = [
@@ -461,8 +495,8 @@
         validate: (dateVal, timeVal) => isValidBirthDate(dateVal) && isValidBirthTime(timeVal)
       },
       {
-        title: '¿Cómo me llamo?',
-        hint: 'Mi nombre completo.',
+        title: '¿Cómo se llama tu pareja?',
+        hint: 'Su nombre completo (el mío).',
         type: 'text',
         validate: (val) => normalize(val) === 'jesus ignacio pereira casanova'
       },
